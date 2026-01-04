@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitMuscles — Seu Treino Inteligente</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+      color: white;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      text-align: center;
+      margin: 30px 0;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #222;
+      color: white;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #ff4d4d;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ff1a1a;
+    }
+    #result {
+      margin-top: 25px;
+      padding: 15px;
+      background: rgba(0, 40, 0, 0.6);
+      border-radius: 10px;
+      display: none;
+    }
+    #result h3 {
+      margin-bottom: 10px;
+      color: #6cff6c;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💪 FitMuscles</h1>
+    <p class="subtitle">Sua IA de treino e nutrição personalizada — rápida, grátis e 100% focada em você.</p>
+  </header>
+
+  <div class="container">
+    <form id="fitForm">
+      <div class="form-group">
+        <label for="name">Seu nome</label>
+        <input type="text" id="name" placeholder="Ex: João Silva" required />
+      </div>
+      <div class="form-group">
+        <label for="goal">Objetivo principal</label>
+        <select id="goal" required>
+          <option value="">Selecione</option>
+          <option value="ganho">Ganho de massa muscular</option>
+          <option value="emagrecimento">Emagrecimento / Definição</option>
+          <option value="resistencia">Resistência / Condicionamento</option>
+          <option value="saude">Saúde geral</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="level">Nível de treino</label>
+        <select id="level" required>
+          <option value="">Selecione</option>
+          <option value="iniciante">Iniciante (0–6 meses)</option>
+          <option value="intermediario">Intermediário (6 meses–2 anos)</option>
+          <option value="avancado">Avançado (2+ anos)</option>
+        </select>
+      </div>
+      <button type="submit">🚀 Gerar Meu Plano Personalizado</button>
+    </form>
+
+    <div id="result">
+      <h3>✅ Plano Gerado com Sucesso!</h3>
+      <p>Olá, <span id="result-name">usuário</span>! Seu plano está quase pronto.</p>
+      <p><strong>Enviaremos em breve por e-mail</strong> seu treino e plano alimentar personalizado.</p>
+      <p><em>💡 Dica: Este é um protótipo. Em breve, a IA gerará tudo em tempo real!</em></p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 FitMuscles — Feito com 💪 para quem busca resultados reais.
+  </footer>
+
+  <script>
+    document.getElementById('fitForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      document.getElementById('result-name').textContent = name;
+      document.getElementById('result').style.display = 'block';
+      
+      // Rolar suavemente até o resultado
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
